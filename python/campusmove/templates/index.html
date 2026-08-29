@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusMove</title>
+</head>
+
+<body>
+
+    <h1>🚌 CampusMove</h1>
+
+    <h2>Your Campus Transportation, Simplified.</h2>
+
+    <p>Find the best transportation route around your campus.</p>
+
+
+    <form action="/search" method="POST">
+
+        <label for="start">From:</label>
+
+        <select name="start" id="start">
+
+            {% for stop in stops %}
+
+                <option value="{{ stop[1] }}">
+                    {{ stop[1] }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <br><br>
+
+
+        <label for="destination">To:</label>
+
+        <select name="destination" id="destination">
+
+            {% for stop in stops %}
+
+                <option value="{{ stop[1] }}">
+                    {{ stop[1] }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <br><br>
+
+
+        <button type="submit">
+            Find Route
+        </button>
+
+    </form>
+
+</body>
+
+</html>

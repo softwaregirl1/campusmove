@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Route Result - CampusMove</title>
+
+</head>
+
+<body>
+
+    <h1>🚌 CampusMove</h1>
+
+    <h2>Route Search Result</h2>
+
+
+    <p>
+        <strong>From:</strong>
+        {{ start }}
+    </p>
+
+    <p>
+        <strong>To:</strong>
+        {{ destination }}
+    </p>
+
+
+    {% if route %}
+
+        <h3>🚍 Route Found</h3>
+
+        <p>
+            <strong>Route:</strong>
+            {{ route.name }}
+        </p>
+
+        <p>
+            <strong>Estimated Time:</strong>
+            {{ route.time }} minutes
+        </p>
+
+        <p>
+            <strong>Fare:</strong>
+            ₦{{ route.fare }}
+        </p>
+
+
+        <h3>📍 Stops</h3>
+
+        <ol>
+
+            {% for stop in route.stops %}
+
+                <li>{{ stop }}</li>
+
+            {% endfor %}
+
+        </ol>
+
+    {% else %}
+
+        <h3>❌ No Route Found</h3>
+
+        <p>
+            Sorry, there is currently no available route
+            between these locations.
+        </p>
+
+    {% endif %}
+
+
+    <br>
+
+    <a href="/">
+        ← Search another route
+    </a>
+
+</body>
+
+</html>
